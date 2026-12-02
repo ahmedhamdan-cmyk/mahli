@@ -1,14 +1,14 @@
 # رفع المشروع على Codemagic
 
-## الخطوات
-1. ارفع كل محتويات هذا المجلد على مستودع GitHub / GitLab / Bitbucket (ملف `codemagic.yaml` لازم يكون في الجذر).
-2. في Codemagic: Add application → اختار المستودع → اختار **codemagic.yaml** كطريقة الإعداد.
-3. **ويندوز 32 + 64 (Codemagic):** شغّل workflow اسمه `windows-desktop` (يشتغل على `windows_x2` — مفيش Mac). الملفات تنزل من Artifacts:
+## الخطوات (كله على ويندوز، مجاني، من غير Mac ولا Linux)
+1. ارفع كل محتويات هذا المجلد على مستودع GitHub.
+2. من تبويب **Actions** في المستودع شغّل (Run workflow):
+   - `Windows Installer (32 + 64 bit)` ← ملفات ويندوز:
      - `Sahl-ERP-Setup-<version>-x64.exe` و `Sahl-ERP-Setup-<version>-ia32.exe` (مثبّت)
      - `Sahl-ERP-Portable-<version>-x64.exe` و `Sahl-ERP-Portable-<version>-ia32.exe` (بدون تثبيت)
-
-4. **الأندرويد (Codemagic):** شغّل workflow اسمه `android-flutter` (على Linux) → يطلع `app-release.apk`.
-5. بديل مجاني لويندوز: GitHub Actions → `Windows Installer` → Run workflow.
+   - `Android APK (Windows runner)` ← ملف `app-release.apk`
+   الملفات تنزل من Artifacts أسفل صفحة التشغيل.
+3. Codemagic: الخطة المجانية فيها Mac فقط، فـ workflow ويندوز (`windows_x2`) في `codemagic.yaml` يشتغل فقط لو الحساب مدفوع.
 
 ## ازاي الموبايل يشتغل؟
 برنامج الكمبيوتر فيه خادم مدمج (يحفظ البيانات في ملف). تطبيق الأندرويد بيفتح نفس البرنامج من خلال الواي فاي:
