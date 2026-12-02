@@ -8,7 +8,7 @@
      - `Sahl-ERP-Portable-<version>-x64.exe` و `Sahl-ERP-Portable-<version>-ia32.exe` (بدون تثبيت)
    - `Android APK (Windows runner)` ← ملف `app-release.apk`
    الملفات تنزل من Artifacts أسفل صفحة التشغيل.
-3. Codemagic: الخطة المجانية فيها Mac فقط، فـ workflow ويندوز (`windows_x2`) في `codemagic.yaml` يشتغل فقط لو الحساب مدفوع.
+3. **Codemagic (الخطة المجانية):** شغّل workflow اسمه `windows-desktop`. بيستخدم جهاز Mac كأداة بناء فقط (لأن الخطة المجانية مفيهاش ويندوز)، والناتج نفس ملفات ويندوز 32 + 64 في Artifacts.
 
 ## ازاي الموبايل يشتغل؟
 برنامج الكمبيوتر فيه خادم مدمج (يحفظ البيانات في ملف). تطبيق الأندرويد بيفتح نفس البرنامج من خلال الواي فاي:

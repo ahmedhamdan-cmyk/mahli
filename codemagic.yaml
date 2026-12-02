@@ -1,7 +1,7 @@
 workflows:
   windows-desktop:
     name: Windows 32 + 64 bit (Installer + Portable)
-    instance_type: windows_x2
+    instance_type: mac_mini_m2   # الخطة المجانية فيها Mac بس - بيستخدم كجهاز بناء فقط، والناتج ملفات ويندوز
     max_build_duration: 60
     environment:
       node: 22
@@ -13,6 +13,6 @@ workflows:
       - name: Build web app + embedded server
         script: npm run build:desktop
       - name: Build Windows x64 + ia32 (NSIS installer + Portable)
-        script: npx electron-builder --win --x64 --ia32
+        script: npx electron-builder --win --x64 --ia32 -c.win.signAndEditExecutable=false
     artifacts:
       - release/*.exe
